@@ -53,7 +53,7 @@ def save_adatas(paths,unique_common_genes):
         filtered_exp_mtxs.append(adata[:,indices].X)
         barcodes_updated.append(adata.obs_names)
         print(adata[:, indices].X.shape)
-        genes = list(adata.var_names.values)
+        genes = list(adata[:, indices].var_names.values)
     return genes,filtered_exp_mtxs,barcodes_updated # type: ignore
 
 def check(image,threshold=0.75):
